@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Birthday Reminder</title>
+</head>
+<body>
+
+<h2>Student Birthday Reminder Notification</h2>
+
+<script>
+// List of students with their date of birth
+const students = [
+    { name: "Rahul", dob: "2004-11-28" },
+    { name: "Sneha", dob: "2003-11-28" },
+    { name: "Arjun", dob: "2005-12-01" }
+];
+
+// Function to check today's birthdays
+function checkBirthdays() {
+    const today = new Date();
+    let todayMonth = today.getMonth() + 1;
+    let todayDay = today.getDate();
+
+    students.forEach(student => {
+        let dob = new Date(student.dob);
+        let dobMonth = dob.getMonth() + 1;
+        let dobDay = dob.getDate();
+
+        // Compare dates
+        if (dobDay === todayDay && dobMonth === todayMonth) {
+            alert("🎉 Today is " + student.name + "'s Birthday!");
+        }
+    });
+}
+
+// Call function on page load
+checkBirthdays();
+</script>
+
+</body>
+</html>
